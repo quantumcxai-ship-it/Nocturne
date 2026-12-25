@@ -1,45 +1,11 @@
-import React, { useEffect, useRef, useState } from "react";
-import Hls from "hls.js";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/animations";
 import { Mail, CheckCircle } from "lucide-react";
 
 export const MailingList: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const hlsUrl = "https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8";
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    let hls: Hls | null = null;
-
-    if (Hls.isSupported()) {
-      hls = new Hls({
-        maxMaxBufferLength: 10,
-        enableWorker: true
-      });
-      hls.loadSource(hlsUrl);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        video.play().catch((err) => console.log("HLS play error:", err));
-      });
-    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      // Fallback for native Safari
-      video.src = hlsUrl;
-      video.addEventListener("loadedmetadata", () => {
-        video.play().catch((err) => console.log("Safari play error:", err));
-      });
-    }
-
-    return () => {
-      if (hls) {
-        hls.destroy();
-      }
-    };
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,9 +17,10 @@ export const MailingList: React.FC = () => {
 
   return (
     <section className="relative w-full py-32 md:py-44 px-6 overflow-hidden bg-black text-center flex flex-col items-center justify-center scanlines">
-      {/* Background HLS Video */}
+      {/* Background Video */}
       <video
-        ref={videoRef}
+        src="/void-loop.mp4"
+        autoPlay
         muted
         loop
         playsInline

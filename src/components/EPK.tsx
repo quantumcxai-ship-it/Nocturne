@@ -236,7 +236,7 @@ export const EPK: React.FC = () => {
             <div className="border-t border-white/5 py-3 flex gap-3 text-left items-center">
               <div className="w-10 h-10 border border-white/10 rounded-md overflow-hidden bg-black shrink-0">
                 <img 
-                  src="https://images.unsplash.com/photo-1553484771-047a44eee27f?w=300&q=80" 
+                  src="/press-gear.webp" 
                   alt="Glitch Synth" 
                   className="w-full h-full object-cover grayscale"
                 />
