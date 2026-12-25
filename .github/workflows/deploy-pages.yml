@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # Pages serves the site from /<repo>/, so root paths like "/photo.png" need
+      # that prefix. This edits only the runner's copy, never the repository.
+      - name: Prefix paths with the repo name
+        run: |
+          cat > "$RUNNER_TEMP/prefix.cjs" <<'JS'
+          const fs = require('fs');
+          const base = '/' + process.env.GITHUB_REPOSITORY.split('/')[1];
+          const list = d => fs.readdirSync(d, { recursive: true, withFileTypes: true })
+            .filter(e => e.isFile()).map(e => (e.parentPath + '/' + e.name).replaceAll('\\', '/'));
+          const assets = list('public').map(f => f.slice('public/'.length).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+          const re = new RegExp('(["\'`(])/(' + assets.join('|') + ')(?=["\'`)?#])', 'g');
+          for (const f of list('src').filter(f => /\.(tsx?|jsx?)$/.test(f))) {
+            const old = fs.readFileSync(f, 'utf8');
+            const now = old.replace(re, (_, q, a) => q + base + '/' + a)
+              .replace(/<BrowserRouter>/g, () => '<BrowserRouter basename="' + base + '">');
+            if (now !== old) { fs.writeFileSync(f, now); console.log('updated', f); }
+          }
+          JS
+          node "$RUNNER_TEMP/prefix.cjs"
+
+      - name: Build
+        run: npx vite build --base="/${GITHUB_REPOSITORY#*/}/"
+
+      - name: Publish to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          touch dist/.nojekyll
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
