@@ -138,6 +138,7 @@ export default function HoverPlayCard({
         poster={poster}
         loop={loop}
         playsInline
+        preload="none" // download only when someone plays it
         // do not set autoplay here — we control playback on hover/click
         className="w-full h-full max-w-xl object-cover"
       />

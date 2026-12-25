@@ -18,21 +18,21 @@ export const Videos: React.FC = () => {
       title: "CHARCOAL VOID - OFFICIAL MUSIC VIDEO",
       category: "MUSIC VIDEO",
       thumbnail: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&q=80",
-      videoUrl: "https://www.pexels.com/download/video/29913691/",
+      videoUrl: "/video-charcoal-void.mp4",
     },
     {
       id: "v2",
       title: "LIVE FROM REX CLUB, PARIS 2026",
       category: "LIVE PERFORMANCE",
       thumbnail: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=800&q=80",
-      videoUrl: "https://www.pexels.com/download/video/3129671/",
+      videoUrl: "/video-rex-club.mp4",
     },
     {
       id: "v3",
       title: "SUBTERRANEAN SINEWAVES - VISUALIZER",
       category: "AUDIO VISUALIZER",
       thumbnail: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80",
-      videoUrl: "https://www.pexels.com/download/video/3191572/",
+      videoUrl: "/video-sinewaves.mp4",
     }
   ];
 

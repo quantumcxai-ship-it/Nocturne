@@ -258,7 +258,7 @@ export const EPK: React.FC = () => {
               <Play className="w-4 h-4 text-muted-foreground hover:text-white cursor-pointer transition-colors" />
               <Volume2 className="w-4 h-4 text-muted-foreground hover:text-white cursor-pointer transition-colors" />
               <div className="w-4 h-4 rounded-full border border-muted-foreground overflow-hidden">
-                <img src="/avatar-1.png" className="w-full h-full object-cover grayscale" alt="Profile" />
+                <img src="/avatar-1.webp" className="w-full h-full object-cover grayscale" alt="Profile" />
               </div>
             </div>
           </div>
@@ -420,7 +420,7 @@ export const EPK: React.FC = () => {
             <div className="border border-white/10 rounded-xl p-3 bg-black/80 flex items-center justify-between text-left gap-3 mb-2 group-hover:border-accent-red/20 transition-all">
               <div className="flex items-center gap-2.5">
                 <div className="w-7 h-7 rounded-full overflow-hidden border border-white/20 shrink-0">
-                  <img src="/avatar-2.png" className="w-full h-full object-cover grayscale" alt="Mixmag Editor" />
+                  <img src="/avatar-2.webp" className="w-full h-full object-cover grayscale" alt="Mixmag Editor" />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-display font-black text-[10px] text-white">LORA KOLODNY</span>

@@ -23,7 +23,7 @@ export const Merch: React.FC = () => {
       name: "CHARCOAL VOID 12\" DOUBLE VINYL",
       price: "$39.00",
       category: "PHYSICAL MUSIC",
-      image: "/merch_vinyl.png",
+      image: "/merch_vinyl.webp",
       badge: "LIMITED EDITION",
     },
     {
@@ -31,14 +31,14 @@ export const Merch: React.FC = () => {
       name: "NOCTURNE LOGO SCREENPRINT HOODIE",
       price: "$65.00",
       category: "APPAREL",
-      image: "/merch_hoodie.png",
+      image: "/merch_hoodie.webp",
     },
     {
       id: "m3",
       name: "EUROPE TOUR 2026 BRUTALIST TEE",
       price: "$35.00",
       category: "APPAREL",
-      image: "/merch_tee.png",
+      image: "/merch_tee.webp",
       badge: "TOUR EXCLUSIVE",
     },
     {
@@ -46,7 +46,7 @@ export const Merch: React.FC = () => {
       name: "NOCTURNE EMBROIDERED BEANIE",
       price: "$25.00",
       category: "ACCESSORIES",
-      image: "/merch_beanie.png",
+      image: "/merch_beanie.webp",
     }
   ];
 

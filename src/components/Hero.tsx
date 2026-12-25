@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { useAudio } from "@/context/AudioContext";
 import { motion } from "framer-motion";
 
-const BG_IMAGE_1 = "https://i.postimg.cc/d1X15KSH/Base-Image.png";
-const BG_IMAGE_2 = "https://i.postimg.cc/QCTMPn2M/Reveal-Image.png";
+const BG_IMAGE_1 = "/hero-base.webp";
+const BG_IMAGE_2 = "/hero-reveal.webp";
 const SPOTLIGHT_R = 380;
 
 interface RevealLayerProps {
